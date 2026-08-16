@@ -1,0 +1,1366 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>For My Love ❤️</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Noto+Sans+Myanmar:wght@400;500;700&display=swap');
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html,body{
+  width:100%;
+  height:100%;
+  overflow:hidden;
+}
+
+body{
+  font-family:'Noto Sans Myanmar',sans-serif;
+  background:#08030a;
+  color:white;
+}
+
+/* BACKGROUND */
+
+.background{
+  position:fixed;
+  inset:0;
+  background:
+    radial-gradient(circle at 50% 40%,#4a102f 0%,#180715 35%,#08030a 75%);
+  z-index:-5;
+}
+
+.glow{
+  position:fixed;
+  width:300px;
+  height:300px;
+  border-radius:50%;
+  background:#ff2f76;
+  filter:blur(130px);
+  opacity:.18;
+  animation:moveGlow 8s infinite alternate;
+}
+
+.glow.one{
+  top:-100px;
+  left:-100px;
+}
+
+.glow.two{
+  right:-100px;
+  bottom:-100px;
+  animation-delay:2s;
+}
+
+@keyframes moveGlow{
+  from{transform:translate(0,0)}
+  to{transform:translate(80px,50px)}
+}
+
+/* FLOATING HEARTS */
+
+.heart{
+  position:fixed;
+  bottom:-30px;
+  pointer-events:none;
+  animation:floatUp linear forwards;
+  opacity:.8;
+  z-index:2;
+}
+
+@keyframes floatUp{
+  0%{
+    transform:translateY(0) scale(.5) rotate(0deg);
+    opacity:0;
+  }
+
+  20%{
+    opacity:.8;
+  }
+
+  100%{
+    transform:translateY(-110vh) scale(1.4) rotate(360deg);
+    opacity:0;
+  }
+}
+
+/* PAGES */
+
+.page{
+  position:absolute;
+  inset:0;
+
+  display:flex;
+  justify-content:center;
+  align-items:center;
+
+  padding:25px;
+
+  opacity:0;
+  pointer-events:none;
+
+  transform:scale(1.05);
+
+  transition:
+    opacity .8s ease,
+    transform .8s ease;
+
+  overflow-y:auto;
+}
+
+.page.active{
+  opacity:1;
+  pointer-events:auto;
+  transform:scale(1);
+}
+
+.content{
+  width:100%;
+  max-width:700px;
+  text-align:center;
+}
+
+/* TEXT */
+
+.small{
+  color:#ff8fb3;
+  letter-spacing:4px;
+  font-size:13px;
+  margin-bottom:18px;
+}
+
+.title{
+  font-family:'Great Vibes',cursive;
+  font-size:65px;
+
+  color:white;
+
+  text-shadow:
+    0 0 10px #ff477e,
+    0 0 35px #ff477e;
+}
+
+.subtitle{
+  margin-top:20px;
+  color:#ffd6e3;
+  line-height:2;
+  font-size:17px;
+}
+
+.script{
+  font-family:'Great Vibes',cursive;
+  font-size:42px;
+  color:#ff8fb3;
+}
+
+.text{
+  margin:25px auto;
+  max-width:600px;
+
+  line-height:2.1;
+
+  color:#f8dce5;
+
+  font-size:16px;
+}
+
+/* BUTTON */
+
+.btn{
+  margin-top:30px;
+
+  padding:14px 35px;
+
+  border:1px solid #ff5c91;
+  border-radius:50px;
+
+  background:rgba(255,60,120,.08);
+
+  color:white;
+
+  font-size:15px;
+
+  cursor:pointer;
+
+  transition:.3s;
+
+  box-shadow:
+    0 0 20px rgba(255,60,120,.2);
+}
+
+.btn:hover{
+  background:#ff477e;
+
+  box-shadow:
+    0 0 35px #ff477e;
+
+  transform:translateY(-3px);
+}
+
+/* BIG HEART */
+
+.big-heart{
+  font-size:75px;
+
+  animation:heartbeat 1.3s infinite;
+
+  filter:
+    drop-shadow(0 0 20px #ff477e);
+
+  margin-bottom:20px;
+}
+
+@keyframes heartbeat{
+
+  0%,100%{
+    transform:scale(1);
+  }
+
+  50%{
+    transform:scale(1.18);
+  }
+
+}
+
+/* TIMER */
+
+.timer{
+  display:flex;
+  justify-content:center;
+
+  gap:12px;
+
+  margin:30px 0;
+}
+
+.time-box{
+  min-width:75px;
+
+  padding:15px 8px;
+
+  border:1px solid #ff5b91;
+
+  border-radius:15px;
+
+  background:#ffffff08;
+
+  box-shadow:
+    0 0 15px #ff477e22;
+}
+
+.number{
+  font-size:25px;
+  font-weight:bold;
+}
+
+.label{
+  font-size:11px;
+  color:#ff9fbd;
+}
+
+/* LETTER */
+
+.letter{
+
+  padding:30px;
+
+  border:
+    1px solid
+    #ff5b9133;
+
+  border-radius:25px;
+
+  background:
+    rgba(255,255,255,.035);
+
+  backdrop-filter:
+    blur(10px);
+
+  box-shadow:
+    0 20px 50px #0008;
+}
+
+.cursor{
+  display:inline-block;
+
+  width:2px;
+  height:18px;
+
+  background:#ff6f9b;
+
+  animation:blink .7s infinite;
+}
+
+@keyframes blink{
+
+  50%{
+    opacity:0;
+  }
+
+}
+
+/* FINAL PAGE */
+
+.final-title{
+
+  font-family:'Great Vibes',cursive;
+
+  font-size:75px;
+
+  color:#ff719d;
+
+  text-shadow:
+    0 0 30px #ff477e;
+}
+
+.final-text{
+
+  margin-top:25px;
+
+  line-height:2;
+
+  color:#ffe0e9;
+
+  font-size:17px;
+}
+
+/* MUSIC */
+
+.music{
+
+  position:fixed;
+
+  top:20px;
+  right:20px;
+
+  z-index:20;
+
+  width:45px;
+  height:45px;
+
+  border-radius:50%;
+
+  border:1px solid #ff5b91;
+
+  background:#ffffff08;
+
+  color:white;
+
+  cursor:pointer;
+}
+
+
+/* ================================================= */
+/* FINAL SURPRISE */
+/* ================================================= */
+
+.surprise{
+
+  position:fixed;
+
+  inset:0;
+
+  z-index:100;
+
+  background:
+    radial-gradient(
+      circle at center,
+      #4a102f 0%,
+      #180715 40%,
+      #030104 100%
+    );
+
+  display:flex;
+
+  justify-content:center;
+  align-items:center;
+
+  opacity:0;
+
+  pointer-events:none;
+
+  transition:
+    opacity 1.5s ease;
+
+  overflow-y:auto;
+}
+
+.surprise.show{
+
+  opacity:1;
+
+  pointer-events:auto;
+}
+
+.surprise-content{
+
+  width:90%;
+
+  max-width:650px;
+
+  text-align:center;
+
+  padding:40px 15px;
+}
+
+.surprise-heart{
+
+  font-size:80px;
+
+  margin-bottom:25px;
+
+  animation:
+    surpriseBeat 1.2s infinite;
+
+  filter:
+    drop-shadow(0 0 25px #ff477e);
+}
+
+@keyframes surpriseBeat{
+
+  0%,100%{
+    transform:scale(1);
+  }
+
+  50%{
+    transform:scale(1.25);
+  }
+
+}
+
+.surprise-line{
+
+  font-size:17px;
+
+  line-height:2;
+
+  color:#ffe2eb;
+
+  opacity:0;
+
+  transform:translateY(20px);
+
+  transition:
+    opacity 1s ease,
+    transform 1s ease;
+
+  margin:18px 0;
+}
+
+.surprise-line.show-line{
+
+  opacity:1;
+
+  transform:translateY(0);
+}
+
+.surprise-line.special{
+
+  font-family:'Great Vibes',cursive;
+
+  font-size:38px;
+
+  color:#ff91b2;
+
+  text-shadow:
+    0 0 15px #ff477e,
+    0 0 35px #ff477e;
+}
+
+.final-love{
+
+  font-family:'Great Vibes',cursive;
+
+  font-size:42px !important;
+
+  color:white !important;
+
+  margin-top:35px !important;
+
+  text-shadow:
+    0 0 15px #ff477e,
+    0 0 40px #ff477e;
+}
+
+.promise{
+
+  margin-top:50px;
+
+  padding:30px 20px;
+
+  border:
+    1px solid
+    rgba(255,91,145,.35);
+
+  border-radius:25px;
+
+  background:
+    rgba(255,255,255,.035);
+
+  backdrop-filter:
+    blur(10px);
+
+  opacity:0;
+
+  transform:scale(.9);
+
+  transition:
+    opacity 1.5s ease,
+    transform 1.5s ease;
+}
+
+.promise.show-promise{
+
+  opacity:1;
+
+  transform:scale(1);
+}
+
+.promise-title{
+
+  font-family:'Great Vibes',cursive;
+
+  font-size:55px;
+
+  color:#ff719d;
+
+  text-shadow:
+    0 0 25px #ff477e;
+
+  margin-bottom:20px;
+}
+
+.promise p{
+
+  color:#f8dce5;
+
+  font-size:15px;
+
+  line-height:2;
+
+  margin:18px 0;
+}
+
+.big-promise{
+
+  font-size:20px !important;
+
+  color:white !important;
+
+  font-weight:bold;
+
+  text-shadow:
+    0 0 15px #ff477e;
+}
+
+.signature{
+
+  margin-top:25px;
+
+  font-family:'Great Vibes',cursive;
+
+  font-size:38px;
+
+  color:#ff91b2;
+}
+
+
+/* MOBILE */
+
+@media(max-width:500px){
+
+  .title{
+    font-size:52px;
+  }
+
+  .script{
+    font-size:35px;
+  }
+
+  .final-title{
+    font-size:58px;
+  }
+
+  .text{
+    font-size:14px;
+  }
+
+  .timer{
+    gap:6px;
+  }
+
+  .time-box{
+    min-width:65px;
+    padding:12px 5px;
+  }
+
+  .number{
+    font-size:20px;
+  }
+
+  .surprise-line{
+    font-size:15px;
+  }
+
+  .final-love{
+    font-size:36px !important;
+  }
+
+}
+</style>
+</head>
+
+<body>
+
+<div class="background"></div>
+
+<div class="glow one"></div>
+<div class="glow two"></div>
+
+<button class="music" onclick="toggleMusic()">♫</button>
+
+
+<!-- ================================================= -->
+<!-- PAGE 1 -->
+<!-- ================================================= -->
+
+<section class="page active" id="p1">
+
+<div class="content">
+
+  <div class="big-heart">
+    ❤️
+  </div>
+
+  <div class="small">
+    A LITTLE SOMETHING FOR YOU
+  </div>
+
+  <div class="title">
+    For My Love
+  </div>
+
+  <p class="subtitle">
+
+    မမအတွက် မောင်လုပ်ထားတဲ့<br>
+    အမှတ်တရလေးတစ်ခု...
+
+  </p>
+
+  <button class="btn" onclick="nextPage()">
+    မမအတွက် ဖွင့်ကြည့်ပါအုံး 💗
+  </button>
+
+</div>
+
+</section>
+
+
+<!-- ================================================= -->
+<!-- PAGE 2 -->
+<!-- ================================================= -->
+
+<section class="page" id="p2">
+
+<div class="content">
+
+  <div class="small">
+    ONE MONTH
+  </div>
+
+  <div class="script">
+    Happy 1 Month
+  </div>
+
+  <div class="title">
+    Anniversary ❤️
+  </div>
+
+  <p class="text">
+
+    မမနဲ့မောင်က အခုအချိန်ထိ
+    တစ်ယောက်နဲ့တစ်ယောက်
+    အဝေးမှာရှိနေကြတယ်။
+
+    <br><br>
+
+    မတွေ့ဖူးသေးဘူး။
+    အတူတူလမ်းမလျှောက်ဖူးသေးဘူး။
+    အတူတူထိုင်ပြီး စကားတွေပြောဖူးတာလည်း
+    မရှိသေးဘူး။
+
+    <br><br>
+
+    ဒါပေမယ့်...
+
+    <br><br>
+
+    မတွေ့ရသေးတဲ့လူတစ်ယောက်ကို
+    ဒီလောက်အထိ လွမ်းတတ်လာမယ်လို့
+    မောင်ကိုယ်တိုင်တောင် မထင်ခဲ့ဘူး။
+
+  </p>
+
+  <button class="btn" onclick="nextPage()">
+    ဆက်ကြည့်မယ် →
+  </button>
+
+</div>
+
+</section>
+
+
+<!-- ================================================= -->
+<!-- PAGE 3 -->
+<!-- ================================================= -->
+
+<section class="page" id="p3">
+
+<div class="content">
+
+  <div class="small">
+    ONE MONTH
+  </div>
+
+  <div class="script">
+    Our Little Beginning
+  </div>
+
+  <p class="text">
+
+    ဒီနေ့ဆို မောင်နဲ့မမတို့ရဲ့
+    အချစ်လေးက တစ်လပြည့်ပြီနော်။
+
+    <br><br>
+
+    တစ်လဆိုတာ အချိန်အများကြီးမဟုတ်ပေမယ့်
+    ဒီတစ်လအတွင်းမှာ မမက
+    မောင့်နေ့ရက်တွေရဲ့
+    အရေးကြီးတဲ့အစိတ်အပိုင်းတစ်ခု
+    ဖြစ်လာခဲ့တယ်။
+
+    <br><br>
+
+    မမနဲ့ မတွေ့ရသေးဘူး။
+    မမရဲ့ဘေးမှာထိုင်ပြီး
+    မျက်နှာချင်းဆိုင်စကားပြောရတဲ့အချိန်လည်း
+    မရောက်သေးဘူး။
+
+    <br><br>
+
+    ဒါပေမယ့် မောင့်ရင်ထဲမှာတော့
+    မမအတွက် နေရာလေးတစ်ခုက
+    နေ့တိုင်း ပိုပိုပြီးကြီးလာတယ်။ ❤️
+
+  </p>
+
+  <button class="btn" onclick="nextPage()">
+    ဆက်ကြည့်မယ် 💕
+  </button>
+
+</div>
+
+</section>
+
+
+<!-- ================================================= -->
+<!-- PAGE 4 -->
+<!-- ================================================= -->
+
+<section class="page" id="p4">
+
+<div class="content">
+
+  <div class="small">
+    DISTANCE
+  </div>
+
+  <div class="script">
+    Even From Far Away...
+  </div>
+
+  <p class="text">
+
+    တစ်ခါတလေ မောင်စဉ်းစားမိတယ်။
+
+    <br><br>
+
+    မမနဲ့နီးနီးလေးမှာသာ ရှိနေရင်
+    မမကိုတွေ့ချင်တဲ့အချိန်တိုင်း
+    တွေ့လို့ရမယ်။
+
+    <br><br>
+
+    မမစိတ်ညစ်တဲ့အချိန်မှာ
+    ဘေးနားကနေ အားပေးလို့ရမယ်။
+
+    <br><br>
+
+    မမကိုလွမ်းတဲ့အချိန်မှာ
+    ဖုန်းတစ်လုံးထဲကနေ မဟုတ်ဘဲ
+    အနားမှာရှိနေလို့ရမယ်။
+
+    <br><br>
+
+    အခုတော့ အဲ့ဒါတွေ မလုပ်နိုင်သေးဘူး။
+
+    <br><br>
+
+    မောင်လုပ်နိုင်တာက
+    အဝေးကနေ မမကိုချစ်ပေးဖို့၊
+    မမကိုတန်ဖိုးထားပေးဖို့၊
+    ပြီးတော့ တစ်နေ့ကျရင်
+    တကယ်တွေ့ရမယ့်နေ့ကို
+    စောင့်နေဖို့ပဲ။ 🥺❤️
+
+  </p>
+
+  <button class="btn" onclick="nextPage()">
+    ဆက်ကြည့်မယ် →
+  </button>
+
+</div>
+
+</section>
+
+
+<!-- ================================================= -->
+<!-- PAGE 5 -->
+<!-- ================================================= -->
+
+<section class="page" id="p5">
+
+<div class="content">
+
+  <div class="small">
+    A LETTER FOR YOU
+  </div>
+
+  <div class="script">
+    Dear My Love...
+  </div>
+
+  <div class="letter">
+
+    <p class="text" id="typing"></p>
+
+    <span class="cursor"></span>
+
+  </div>
+
+  <button class="btn" onclick="nextPage()">
+    ဆက်ဖတ်မယ် 💌
+  </button>
+
+</div>
+
+</section>
+
+
+<!-- ================================================= -->
+<!-- PAGE 6 -->
+<!-- ================================================= -->
+
+<section class="page" id="p6">
+
+<div class="content">
+
+  <div class="big-heart">
+    🥺❤️
+  </div>
+
+  <div class="small">
+    I MISS YOU
+  </div>
+
+  <div class="script">
+    မတွေ့ရသေးပေမယ့်...
+  </div>
+
+  <p class="text">
+
+    မမကိုလွမ်းတယ်။
+
+    <br><br>
+
+    မမရဲ့လက်ကို ကိုင်ချင်တယ်။
+    မမနဲ့အတူ လမ်းလျှောက်ချင်တယ်။
+    မမနားမှာထိုင်ပြီး
+    စကားတွေ အများကြီးပြောချင်တယ်။
+
+    <br><br>
+
+    တစ်နေ့တာကုန်လို့
+    “ကောင်းသောညပါ” လို့
+    စာပို့ပြီးအိပ်ရတာထက်
+
+    <br><br>
+
+    တစ်နေ့ကျရင်
+    မမဘေးမှာထိုင်ပြီး
+    မျက်နှာချင်းဆိုင်
+    “အိပ်တော့နော်” လို့
+    ပြောချင်တယ်။
+
+    <br><br>
+
+    အခုအချိန်မှာ မောင်တို့ကြားမှာ
+    အကွာအဝေးတွေရှိနေတယ်။
+
+    <br><br>
+
+    ဒါပေမယ့်
+    မောင့်စိတ်နဲ့ မမ့စိတ်ကြားမှာတော့
+    အကွာအဝေး မရှိစေချင်ဘူး။ ❤️
+
+  </p>
+
+  <button class="btn" onclick="nextPage()">
+  Next 💗
+  </button>
+
+</div>
+
+</section>
+
+
+<!-- ================================================= -->
+<!-- PAGE 7 -->
+<!-- ================================================= -->
+
+<section class="page" id="p7">
+
+<div class="content">
+
+  <div class="small">
+    ONE DAY
+  </div>
+
+  <div class="script">
+    Our Future
+  </div>
+
+  <p class="text">
+
+    တစ်နေ့ကျရင် မမနဲ့မောင်
+    အခုလို ဖုန်းထဲကနေ မဟုတ်ဘဲ
+    အပြင်မှာ တကယ်တွေ့ကြမယ်။
+
+    <br><br>
+
+    ပထမဆုံးတွေ့တဲ့နေ့ကို
+    မောင်ဘယ်တော့မှ မမေ့ချင်ဘူး။
+
+    <br><br>
+
+    အဲ့ဒီနေ့မှာ
+    မမကိုကြည့်ပြီး မောင်တွေးမိမှာက—
+
+    <br><br>
+
+    “ဒီလောက်ကြာကြာ
+    လွမ်းခဲ့ရတဲ့သူက
+    အခု မောင့်ရှေ့မှာ
+    တကယ်ရှိနေပြီပဲ...”
+
+    <br><br>
+
+    ဆိုတာဖြစ်မယ်ထင်တယ်။ 🥺
+
+    <br><br>
+
+    ပြီးတော့ အဲ့ဒီတစ်နေ့တည်းနဲ့ မပြီးဘဲ
+    မမနဲ့အတူ ခရီးတွေသွားမယ်။
+    အမှတ်တရတွေ ဖန်တီးမယ်။
+
+    <br><br>
+
+    တစ်လပြီးတစ်လ၊
+    တစ်နှစ်ပြီးတစ်နှစ်
+    အတူတူဆက်လျှောက်သွားမယ်။
+
+    <br><br>
+
+    နောက်ဆုံးမှာတော့
+    မောင်ချစ်တဲ့မမနဲ့
+    တစ်သက်လုံး လက်တွဲသွားချင်တယ်။ 💍❤️
+
+  </p>
+
+  <button class="btn" onclick="nextPage()">
+  Next 🧐
+  </button>
+
+</div>
+
+</section>
+
+
+<!-- ================================================= -->
+<!-- PAGE 8 -->
+<!-- FINAL TEASER -->
+<!-- ================================================= -->
+
+<section class="page" id="p8">
+
+<div class="content">
+
+  <div class="big-heart">
+    ❤️
+  </div>
+
+  <div class="small">
+    BEFORE YOU LEAVE...
+  </div>
+
+  <div class="script">
+    မမယေ နောက်ထပ်ရှိသေးတယ်နော်🤭
+  </div>
+
+  <p class="final-text">
+
+    ဒီ Website လေးကို
+    ဒီလောက်ထိ ကြည့်ပေးခဲ့လို့
+    ကျေးဇူးတင်တယ်။ ❤️
+
+    <br><br>
+
+    ဒါပေမယ့်...
+
+    <br><br>
+
+    မောင်ပြောချင်တာက
+    စာတွေနဲ့တင် မပြီးသေးဘူး။
+
+  </p>
+
+  <button class="btn" onclick="showSurprise()">
+  Next 🥰
+  </button>
+
+</div>
+
+</section>
+
+
+<!-- ================================================= -->
+<!-- FINAL SURPRISE SCREEN -->
+<!-- ================================================= -->
+
+<section class="surprise" id="surprise">
+
+<div class="surprise-content">
+
+  <div class="surprise-heart">
+    ❤️
+  </div>
+
+  <p class="surprise-line" id="line1">
+    မမ...
+  </p>
+
+  <p class="surprise-line" id="line2">
+    အခုလောလောဆယ် မောင်မမနဲ့
+    အဝေးမှာရှိနေတယ်။
+  </p>
+
+  <p class="surprise-line" id="line3">
+    မမကို မတွေ့ရသေးဘူး။
+  </p>
+
+  <p class="surprise-line" id="line4">
+    ဒါပေမယ့်...
+  </p>
+
+  <p class="surprise-line" id="line5">
+    တစ်နေ့ကျရင် ဒီစာတွေကို
+    စာနဲ့မဟုတ်တော့ဘဲ...
+  </p>
+
+  <p class="surprise-line special" id="line6">
+    မမရှေ့မှာ ကိုယ်တိုင်ပြောမယ်။
+  </p>
+
+  <p class="surprise-line final-love" id="line7">
+    “မောင် မမကို အရမ်းချစ်တယ်” ❤️
+  </p>
+
+
+  <div class="promise" id="promise">
+
+    <div class="promise-title">
+      ONE DAY...
+    </div>
+
+    <p>
+      အခုလို ဖုန်းထဲကနေ
+      တစ်ယောက်ကိုတစ်ယောက်
+      လွမ်းနေကြတာတွေ
+      အဆုံးသတ်မယ့်နေ့ ရှိလာမယ်။
+    </p>
+
+    <p>
+      အဲ့ဒီနေ့မှာ မမကို
+      မောင့်ရှေ့မှာ တကယ်တွေ့ရမယ်။
+    </p>
+
+    <p class="big-promise">
+      အဲ့ဒီနေ့ကို မောင် စောင့်နေတယ်နော်🥺
+    </p>
+
+    <div class="signature">
+    မမကိုများရီးချစ်တယ်😘
+    </div>
+
+  </div>
+
+</div>
+
+</section>
+
+
+<script>
+
+/* ================================================= */
+/* PAGE SYSTEM */
+/* ================================================= */
+
+let current = 1;
+
+function nextPage(){
+
+  if(current >= 8) return;
+
+  document
+    .getElementById("p"+current)
+    .classList.remove("active");
+
+  current++;
+
+  document
+    .getElementById("p"+current)
+    .classList.add("active");
+
+  if(current === 5){
+
+    startTyping();
+
+  }
+
+}
+
+
+/* ================================================= */
+/* TYPING LETTER */
+/* ================================================= */
+
+const message = `
+မမရေ...
+
+မောင်မမကို ဘယ်လောက်လွမ်းတယ်ဆိုတာ
+စကားနဲ့ပြောရင်တောင် မလုံလောက်ဘူး။
+
+တစ်ခါတလေ မမနဲ့စကားပြောနေရင်း
+“တကယ်သာ အခုမမဘေးမှာ ရှိနေရင်...”
+လို့ မောင်တွေးမိတယ်။
+
+မမရဲ့အသံကို ဖုန်းထဲကနေကြားရတာထက်
+အနားမှာထိုင်ပြီး ကြားချင်တယ်။
+
+မမကို စာနဲ့ပြောနေရတာထက်
+မျက်လုံးချင်းဆိုင်ပြီး
+“မောင်မမကိုချစ်တယ်”
+လို့ ပြောချင်တယ်။
+
+အခုတော့ အဲ့ဒီနေ့ မရောက်သေးဘူး။
+
+ဒါပေမယ့် မရောက်သေးတာနဲ့
+မဖြစ်နိုင်တာ မဟုတ်ဘူးနော်။
+
+တစ်နေ့ကျရင်
+မောင်နဲ့မမ တကယ်တွေ့ကြမယ်။
+
+အဲ့ဒီနေ့ရောက်တဲ့အခါ
+အခုလို ဖုန်းထဲကနေ
+လွမ်းနေရတာတွေကို
+ပြန်ပြောကြမယ်။ ❤️
+`;
+
+let typingStarted = false;
+
+function startTyping(){
+
+  if(typingStarted) return;
+
+  typingStarted = true;
+
+  const element =
+    document.getElementById("typing");
+
+  let i = 0;
+
+  function type(){
+
+    if(i < message.length){
+
+      element.innerHTML +=
+        message.charAt(i);
+
+      i++;
+
+      setTimeout(type,35);
+
+    }
+
+  }
+
+  type();
+
+}
+
+
+/* ================================================= */
+/* MUSIC */
+/* ================================================= */
+
+/*
+  သီချင်းထည့်ချင်ရင်
+
+  music.mp3
+
+  ဆိုတဲ့ဖိုင်ကို HTML ဖိုင်နဲ့
+  folder တစ်ခုတည်းထဲ ထည့်ထားပါ။
+*/
+
+const audio =
+  new Audio("music.mp3");
+
+audio.loop = true;
+
+let musicOn = false;
+
+function toggleMusic(){
+
+  if(!musicOn){
+
+    audio.play().catch(()=>{});
+
+    musicOn = true;
+
+  }else{
+
+    audio.pause();
+
+    musicOn = false;
+
+  }
+
+}
+
+
+/* ================================================= */
+/* FLOATING HEARTS */
+/* ================================================= */
+
+function createHeart(){
+
+  const heart =
+    document.createElement("div");
+
+  heart.className = "heart";
+
+  const hearts = [
+    "❤️",
+    "💕",
+    "💗",
+    "💖",
+    "💘",
+    "💓"
+  ];
+
+  heart.innerHTML =
+    hearts[
+      Math.floor(
+        Math.random()*hearts.length
+      )
+    ];
+
+  heart.style.left =
+    Math.random()*100+"vw";
+
+  heart.style.fontSize =
+    (12+Math.random()*20)+"px";
+
+  heart.style.animationDuration =
+    (5+Math.random()*5)+"s";
+
+  document.body.appendChild(heart);
+
+  setTimeout(()=>{
+
+    heart.remove();
+
+  },10000);
+
+}
+
+setInterval(createHeart,500);
+
+
+/* ================================================= */
+/* FINAL SURPRISE */
+/* ================================================= */
+
+function showSurprise(){
+
+  const surprise =
+    document.getElementById("surprise");
+
+  surprise.classList.add("show");
+
+  const lines = [
+    "line1",
+    "line2",
+    "line3",
+    "line4",
+    "line5",
+    "line6",
+    "line7"
+  ];
+
+  lines.forEach((id,index)=>{
+
+    setTimeout(()=>{
+
+      document
+        .getElementById(id)
+        .classList.add("show-line");
+
+    },1200 + (index * 1800));
+
+  });
+
+
+  /* Final Promise */
+
+  setTimeout(()=>{
+
+    document
+      .getElementById("promise")
+      .classList.add("show-promise");
+
+  },15000);
+
+}
+
+</script>
+
+</body>
+  </html>
